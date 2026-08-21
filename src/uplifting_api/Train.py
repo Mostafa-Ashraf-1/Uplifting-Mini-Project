@@ -1,9 +1,8 @@
 import json
 from pathlib import Path
+
 import joblib
-import pandas as pd
 from sklearn.linear_model import LogisticRegression
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklift.datasets import fetch_hillstrom
 
 from uplifting_api.model import TLearner, definePipeline
@@ -22,9 +21,7 @@ dataset = fetch_hillstrom(target_col="visit")
 numeric_features = schema["numeric_features"]
 categorical_features = schema["categorical_features"]
 
-model_preprocess = Preprocessing(
-    dataset, numeric_features, categorical_features
-)
+model_preprocess = Preprocessing(dataset, numeric_features, categorical_features)
 cleaned_data = model_preprocess.processData()
 
 treat_pipe = definePipeline(

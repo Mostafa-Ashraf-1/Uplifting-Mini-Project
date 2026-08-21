@@ -1,48 +1,42 @@
-from sklearn.pipeline import Pipeline
-from pandas import DataFrame, Series
-from typing import Optional, Self, Union
-from sklearn.compose import ColumnTransformer
+from typing import Self
+
+from pandas import DataFrame
 from sklearn.base import BaseEstimator
+from sklearn.compose import ColumnTransformer
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
 
-def definePipeline( preprocessor: ColumnTransformer,
-                    params:dict = None,
-                    classifier: Optional[Union[BaseEstimator, str]] = None
-                  )->Pipeline:
 
-        if classifier is None:
-            classifier = LogisticRegression
+def definePipeline(
+    preprocessor: ColumnTransformer,
+    params: dict = None,
+    classifier: BaseEstimator | str | None = None,
+) -> Pipeline:
 
-        params = params | {}        
-        pipeline = Pipeline([
-            ("preprocessor", preprocessor),
-            ("classifier", classifier(
-                **params
-            ))
-        ])
+    if classifier is None:
+        classifier = LogisticRegression
 
-        return pipeline
+    params = params | {}
+    pipeline = Pipeline(
+        [("preprocessor", preprocessor), ("classifier", classifier(**params))]
+    )
+
+    return pipeline
+
 
 class TLearner:
-
-    def __init__(self, treatment_model : Pipeline, control_model : Pipeline):
+    def __init__(self, treatment_model: Pipeline, control_model: Pipeline):
 
         self.treatment_model = treatment_model
         self.control_model = control_model
 
-    
-    def fit(self, cleaned_data:tuple)->Self:
+    def fit(self, cleaned_data: tuple) -> Self:
 
         X, T, Y = cleaned_data
 
-        X_train,X_test, T_train, T_test, Y_train, Y_test = train_test_split(
-             X,
-             T,
-             Y,
-            test_size=0.2,
-            random_state=42,
-            stratify=T
+        X_train, X_test, T_train, T_test, Y_train, Y_test = train_test_split(
+            X, T, Y, test_size=0.2, random_state=42, stratify=T
         )
 
         mask = T_train.values == True
@@ -58,10 +52,10 @@ class TLearner:
         self.X_test = X_test
         self.T_test = T_test
         self.Y_test = Y_test
-        
+
         return self
 
-    def predict(self, X:dict[str, int | float | str] | DataFrame)->float:
+    def predict(self, X: dict[str, int | float | str] | DataFrame) -> float:
 
         if isinstance(X, dict):
             X = DataFrame([X])

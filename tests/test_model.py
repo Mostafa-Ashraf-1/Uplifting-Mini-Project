@@ -1,20 +1,24 @@
-import numpy as np
 from unittest.mock import MagicMock
-from uplifting_api.model import TLearner
-import pytest
+
+import numpy as np
 import pandas as pd
+import pytest
+
+from uplifting_api.model import TLearner
+
 
 @pytest.fixture
 def params():
-    return{
-    "recency": 5,
-    "history": 32.50,
-    "mens": 1,
-    "womens": 1,
-    "newbie": 2,
-    "zip_code": "Urban",
-    "channel": "Web"
+    return {
+        "recency": 5,
+        "history": 32.50,
+        "mens": 1,
+        "womens": 1,
+        "newbie": 2,
+        "zip_code": "Urban",
+        "channel": "Web",
     }
+
 
 def test_predict_returns_float():
     treatment_model = MagicMock()
@@ -31,11 +35,7 @@ def test_predict_returns_float():
     assert round(result, 1) == 0.3
 
 
-@pytest.mark.parametrize("X", [
-    params,
-    pd.DataFrame([params])
-])
-
+@pytest.mark.parametrize("X", [params, pd.DataFrame([params])])
 def test_predict_accept_dict_dataframe(X):
 
     treatment = MagicMock()
