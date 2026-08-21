@@ -56,19 +56,28 @@ The training code uses the Hillstrom dataset from `scikit-uplift`.
 Uplifting-Mini-Project/
 │
 ├── artifacts/
+├      ├── schema.json
+├      ├── uplift_model.joblib
+├
 ├── notebooks/
+├       ├── Uplifting.ipynb
+├
 ├── src/
-│   ├── Preprocessing.py
-│   ├── Train.py
-│   ├── model.py
-│   ├── app-api.py
-│   └── uplifting_api/
+├    ├── uplifting_api/
+│             ├── __init_.py
+│             ├── Preprocessing.py
+│             ├── Train.py
+│             ├── model.py
+│             ├── app-api.py
+│             └── uplifting_api/
 │
 ├── tests/
-├── Dockerfile
-├── pyproject.toml
-├── uv.lock
-└── README.md
+|     ├── test_model.py
+|
+| pyproject.toml
+| Dockerfile
+| uv.lock
+└ README.md
 ```
 
 ## API
@@ -128,13 +137,13 @@ python src/Train.py
 Run the API:
 
 ```bash
-uvicorn src/app-api:app --host 127.0.0.1 --port 8000
+uvicorn uplifting_api.app_api:app --host 127.0.0.2 --port 8000
 ```
 
 Then open:
 
 ```text
-http://127.0.0.1:8000/docs
+http://127.0.0.2:8000/docs
 ```
 
 ## Run with Docker
