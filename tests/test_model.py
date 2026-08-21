@@ -1,6 +1,6 @@
 import numpy as np
 from unittest.mock import MagicMock
-from src.model import TLearner
+from uplifting_api.model import TLearner
 import pytest
 import pandas as pd
 

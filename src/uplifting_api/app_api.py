@@ -4,11 +4,12 @@ from pathlib import Path
 from typing import Annotated, Literal
 import pandas as pd
 import joblib
+import os
 
-
-BASE_PATH = Path(__file__).resolve().parent.parent
-ARTIFACTS_PATH = BASE_PATH / 'artifacts'
-MODEL_PATH = ARTIFACTS_PATH / "uplift_model.joblib"
+BASE_PATH = Path(__file__).resolve().parents[2]
+MODEL_PATH = Path(
+    os.getenv("MODEL_PATH", str(BASE_PATH / "artifacts" / "uplift_model.joblib"))
+)
 
 app = FastAPI(title="Uplifting API")
 model = joblib.load(MODEL_PATH)
@@ -39,8 +40,3 @@ async def predict(req: PredictRequest) ->dict:
 async def health():
     return {"status" : "healthy"}
 
-
-if __name__ == "__main__":
-    import uvicorn
-
-    uvicorn.run(app, host="127.0.0.2", port=8000)
