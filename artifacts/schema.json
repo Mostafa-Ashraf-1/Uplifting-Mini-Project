@@ -1,0 +1,5 @@
+
+{
+  "numeric_features": ["recency", "history", "mens", "womens", "newbie"],
+  "categorical_features": ["zip_code", "channel"]
+}
