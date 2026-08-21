@@ -137,13 +137,13 @@ python src/Train.py
 Run the API:
 
 ```bash
-uvicorn uplifting_api.app_api:app --host 127.0.0.2 --port 8000
+uvicorn app_api:app --host 127.0.0.1 --port 8000
 ```
 
 Then open:
 
 ```text
-http://127.0.0.2:8000/docs
+http://127.0.0.1:8000/docs
 ```
 
 ## Run with Docker
